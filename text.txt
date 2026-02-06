@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  z-index: 2;
+  max-width: 320px;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 26px;
+}
+
+p {
+  font-size: 17px;
+  color: #555;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 25px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+  left: 30px;
+}
+
+#no {
+  background-color: #ccc;
+  color: #333;
+  right: 30px;
+}
+
+/* Falling hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 24px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Love Screen */
+#loveScreen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  z-index: 3;
+}
+
+.big-heart {
+  font-size: 90px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* Fireworks Canvas */
+canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bollywood Song: Samjhawan -->
+<audio autoplay loop>
+  <source src="https://archive.org/download/samjhawan-instrumental/Samjhawan%20Instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="mainCard">
+  <img src="photo.jpg" class="photo" alt="Us 💕">
+  <h1>Hey Vansh 💖</h1>
+  <p>Will you be my Valentine? 🌹</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 💔</button>
+  </div>
+</div>
+
+<div id="loveScreen">
+  <div class="big-heart">❤️</div>
+  <h1>I Love You 💕</h1>
+  <p>Forever & Always 🌹</p>
+</div>
+
+<script>
+/* No button movement */
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.left = Math.random() * 200 + "px";
+  noBtn.style.top = Math.random() * 80 + "px";
+}
+
+/* YES click */
+function yesClicked() {
+  document.getElementById("mainCard").style.display = "none";
+  document.getElementById("loveScreen").style.display = "flex";
+  startFireworks();
+}
+
+/* Falling hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+/* Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+
+function startFireworks() {
+  setInterval(() => {
+    fireworks.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height / 2,
+      r: 0,
+      color: `hsl(${Math.random() * 360},100%,60%)`
+    });
+  }, 300);
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  fireworks.forEach((f, i) => {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = f.color;
+    ctx.fill();
+    f.r += 2;
+    if (f.r > 50) fireworks.splice(i, 1);
+  });
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+</script>
+
+</body>
+</html>
